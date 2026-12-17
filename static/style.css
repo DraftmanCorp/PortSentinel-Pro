@@ -1,0 +1,272 @@
+html {
+    background-image: linear-gradient(135deg, #1a2525 25%, transparent 25%), linear-gradient(225deg, #1a2525 25%, transparent 25%), linear-gradient(45deg, #1a2525 25%, transparent 25%), linear-gradient(315deg, #1a2525 25%, #000000 25%);
+    background-position: 4px 0, 4px 0, 0 0, 0 0;
+    background-size: 4px 4px;
+    background-repeat: repeat;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px 30px;
+    color: #333;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+h2 {
+    color: #d2d2d2;
+    margin-top: 10px;
+}
+
+.sort-indicator {
+    margin-left: 4px;
+    font-size: 0.8em;
+    color: #aaa;
+}
+th[data-sort]:hover {
+    cursor: pointer;
+    background-color: #1e1e1e;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 15px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    width: 100%;
+    table-layout: fixed;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #d0d0d0;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px 12px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+th {
+    background: #D4D4D4;
+    background: linear-gradient(180deg, rgba(212,212,212,1) 0%, rgba(181,181,181,1) 100%);
+    color: black;
+    height: 40px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 17px;
+}
+
+tbody tr:hover {
+    background-color: rgba(255,255,255,0.1);
+    cursor: default;
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    color: #4a90e2;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.copy-btn:hover {
+    color: #1d65a6;
+}
+
+td.exe_path span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #e74c3c;
+    cursor: pointer;
+}
+
+/* Bottone kill per System Service — aspetto attenuato */
+td.kill button[title*="System Service"] {
+    color: #e67e22;
+    opacity: 0.6;
+}
+td.kill button[title*="System Service"]:hover {
+    opacity: 1;
+}
+
+#refresh-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+    margin-top: 5px;
+}
+
+.footer {
+    width: 100%;
+    text-align: right;
+    margin-top: 30px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.credits {
+    color: #c6c6c6;
+}
+
+#toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    margin-top: 5px;
+}
+
+#last-update {
+    margin-right: auto;
+    font-size: 13px;
+    color: #aaa;
+    font-style: italic;
+}
+
+.search-container {
+    position: relative;
+    display: inline-block;
+}
+
+#search-input {
+    padding: 10px 14px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    width: 200px;
+    transition: width 0.2s ease;
+    box-sizing: border-box;
+}
+#search-input:focus {
+    width: 260px;
+}
+
+.resizer {
+    background-color: transparent;
+}
+
+td.remote_address a {
+    color: #5eafff;
+    text-decoration: underline;
+}
+td.remote_address a:hover {
+    color: #3079c0;
+}
+
+#settings-popup {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 10px;
+    display: none;
+    z-index: 999;
+    color: white;
+    min-width: 200px;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #888;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.color-picker {
+    display: none;
+    position: absolute;
+    background: #333;
+    border: 1px solid #555;
+    padding: 5px;
+    border-radius: 6px;
+    flex-wrap: wrap;
+    gap: 5px;
+    z-index: 2000;
+}
+
+.color-option {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid #666;
+}
+
+th.pid, td.pid             { width: 5%; }
+th.process, td.process     { width: 17%; }
+th.description, td.description { width: 11%; }
+th.exe_path, td.exe_path   { width: 30%; }
+th.local_address, td.local_address { width: 5%; }
+th.remote_address, td.remote_address { width: 10%; }
+th.protocol, td.protocol   { width: 7%; }
+th.status, td.status       { width: 10%; }
+th.kill, td.kill           { width: 5%; text-align: center; }
+
+.toolbar-btn {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(74,144,226,0.3);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.toolbar-btn:hover {
+    background-color: #357ABD;
+    box-shadow: 0 6px 12px rgba(53,122,189,0.5);
+    color: #d6d6d6;
+}
+.toolbar-btn:active {
+    background-color: #2a5f9e;
+    box-shadow: 0 2px 4px rgba(42,95,158,0.7);
+    transform: translateY(1px);
+}
+
+.popup-box {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    color: white;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+.popup-box label {
+    display: block;
+    margin: 4px 0;
+    font-size: 15px;
+}
+.popup-box h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}

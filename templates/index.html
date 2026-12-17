@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>PortSentinel Local - realtime</title>
+	<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon" />
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+	<!-- CSRF token passato da Flask, usato dal JS per le richieste /kill -->
+	<meta name="csrf-token" content="{{ csrf_token }}">
+</head>
+
+<body>
+	<h1>
+	  <span style="color: white;">PortSentinel</span>
+	  <span style="color: #e74c3c;">Pro 🔍</span>
+	</h1>
+	
+	<h2>Realtime Port Scanner</h2>
+
+	<div id="toolbar" style="display:flex; align-items: center; gap:10px;">
+	  <input type="text" id="search-input" placeholder="🔍 Filter..." />
+	  <span id="last-update" style="color:#aaa; font-size:14px; margin-right:auto;">🟡 In attesa...</span>
+	  <button id="auto-distribute-btn" class="toolbar-btn" title="Auto-distribute columns widths">↔️ Resize Table</button>
+	  <button id="refresh-btn" class="toolbar-btn">🔄 Refresh Records</button>
+	  <button id="export-btn" class="toolbar-btn" title="Export table to CSV">📤 Export CSV</button>
+	  <button id="settings-btn" class="toolbar-btn" title="Settings">⚙️ Color Legend</button>
+	  <button id="shutdown-btn" class="toolbar-btn" style="background-color:#c0392b;" title="Spegni il server">⏻ Shutdown</button>
+	</div>
+	
+	<div id="export-popup" class="popup-box">
+	  <h3>Select columns to export</h3>
+	  <form id="export-form">
+		<label><input type="checkbox" value="parent_pid" checked> Parent PID</label><br>
+		<label><input type="checkbox" value="pid" checked> PID</label><br>
+		<label><input type="checkbox" value="process" checked> Process</label><br>
+		<label><input type="checkbox" value="uptime" checked> Uptime</label><br>
+		<label><input type="checkbox" value="user" checked> User</label><br>
+		<label><input type="checkbox" value="description" checked> Description</label><br>
+		<label><input type="checkbox" value="exe_path" checked> Exe Path</label><br>
+		<label><input type="checkbox" value="local_address" checked> Local Address</label><br>
+		<label><input type="checkbox" value="remote_address" checked> Remote Address</label><br>
+		<label><input type="checkbox" value="protocol" checked> Protocol</label><br>
+		<label><input type="checkbox" value="status" checked> Status</label><br><br>
+
+		<button type="submit" class="toolbar-btn">📄 Export CSV</button>
+		<button type="button" class="toolbar-btn" onclick="hideExportPopup()">❌ Cancel</button>
+	  </form>
+	</div>
+
+	<div id="settings-popup">
+	  <div class="status-row"><div class="color-box" data-status="LISTEN" style="background:#f1c40f;"></div> LISTEN</div>
+	  <div class="status-row"><div class="color-box" data-status="ESTABLISHED" style="background:#2ecc71;"></div> ESTABLISHED</div>
+	  <div class="status-row"><div class="color-box" data-status="CLOSE_WAIT" style="background:#e67e22;"></div> CLOSE_WAIT</div>
+	  <div class="status-row"><div class="color-box" data-status="TIME_WAIT" style="background:#9b59b6;"></div> TIME_WAIT</div>
+	  <div class="status-row"><div class="color-box" data-status="NONE" style="background:#FFFFFF;"></div> NONE</div>
+	  <hr style="margin:10px 0;border-color:#555">
+	  <button onclick="resetColors()" style="width:100%;padding:5px 0;margin-top:5px;cursor:pointer;">↩️ Reset Colors</button>
+	</div>
+
+	<div id="color-picker" class="color-picker"></div>
+
+	<table>
+<thead>
+  <tr>
+    <th class="parent_pid" data-sort="parent_pid">PARENT<span class="sort-indicator"></span></th>
+    <th class="pid" data-sort="pid">PID<span class="sort-indicator"></span></th>
+    <th class="process" data-sort="process">PROCESS<span class="sort-indicator"></span></th>
+    <th class="uptime" data-sort="uptime">UPTIME<span class="sort-indicator"></span></th>
+    <th class="user" data-sort="user">USER<span class="sort-indicator"></span></th>
+    <th class="description" data-sort="description">TYPE<span class="sort-indicator"></span></th>
+    <th class="exe_path" data-sort="exe_path">PATH<span class="sort-indicator"></span></th>
+    <th class="local_address" data-sort="local_address">PORT<span class="sort-indicator"></span></th>
+    <th class="remote_address" data-sort="remote_address">REMOTE IP<span class="sort-indicator"></span></th>
+    <th class="protocol" data-sort="protocol">SOCKET<span class="sort-indicator"></span></th>
+    <th class="status" data-sort="status">STATUS<span class="sort-indicator"></span></th>
+    <th class="kill">KILL</th>
+  </tr>
+</thead>
+	<tbody id="connections-body">
+	  <!-- Riempito dinamicamente -->
+	</tbody>
+	</table>
+
+	<div class="footer">
+		<span class="credits">© PortSentinel Pro. v1.5.0 - intellectual property of DraftmanCorp - <a href="https://github.com/DraftmanCorp/PortSentinel-Pro/blob/main/LICENSE">License</a> and <a href="https://github.com/DraftmanCorp/PortSentinel-Pro/tree/main">Official Repo</a> - 2026.</span>
+	</div>
+
+<script>
+  // Rende il CSRF token disponibile al codice JS esterno
+  window.CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+document.getElementById('shutdown-btn').addEventListener('click', () => {
+  if (!confirm('Spegnere il server PortSentinel?')) return;
+  fetch('/shutdown', { method: 'POST', headers: { 'X-CSRF-Token': window.CSRF_TOKEN || '' } })
+    .then(() => {
+      document.body.innerHTML = '<div style="color:white;text-align:center;margin-top:100px;font-size:2em;">✅ Server shut down. You can close this tab.</div>';
+    })
+    .catch(() => {
+      document.body.innerHTML = '<div style="color:white;text-align:center;margin-top:100px;font-size:2em;">✅ Server shut down.</div>';
+    });
+});
+</script>
+</body>
+</html>
